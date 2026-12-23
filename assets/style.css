@@ -1,0 +1,322 @@
+/* Jones Product Design LLC — styled after Event Horizon's in-game UI
+   Fonts: Orbitron (display/HUD) + Rajdhani (UI/body), self-hosted, SIL OFL 1.1 (see fonts/OFL-*.txt)
+   Background: Event Horizon's in-game backdrop-horizon.webp */
+
+@font-face { font-family: "Orbitron"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/orbitron-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Orbitron"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/orbitron-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rajdhani"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/rajdhani-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rajdhani"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/rajdhani-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rajdhani"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/rajdhani-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  --void: #07060f;
+  --void-deep: #05030a;
+  --ink: #f4f7ff;
+  --muted: #c3cde4;
+  --gold: #e6c36a;
+  --gold-deep: #a9782a;
+  --horizon-gold: #ffe3a3;
+  --horizon-amber: #ffb03a;
+  --nebula-cyan: #3de7e1;
+  --panel-top: rgba(10, 12, 20, 0.80);
+  --panel-bottom: rgba(8, 8, 14, 0.70);
+  --hairline: rgba(230, 195, 106, 0.30);
+  --display: Orbitron, Rajdhani, "Hiragino Sans", "PingFang SC", "Apple SD Gothic Neo", sans-serif;
+  --body: Rajdhani, "Segoe UI", "Hiragino Sans", "PingFang SC", "Apple SD Gothic Neo", sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--void-deep); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.6;
+  background: transparent;
+  overflow-x: hidden;
+}
+
+/* Full-bleed fixed game background + readability scrim/vignette */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  /* Static fallback painting (shown until/if the animated canvas backdrop loads). */
+  background: url("backdrop-horizon.webp") center 38% / cover no-repeat;
+  z-index: -3;
+}
+#eh-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  display: block;
+}
+body::after {
+  background:
+    radial-gradient(120% 90% at 50% 38%, rgba(5, 3, 10, 0.46) 0%, rgba(5, 3, 10, 0.50) 60%, rgba(5, 3, 10, 0.30) 100%),
+    linear-gradient(180deg, rgba(5, 3, 10, 0.46) 0%, rgba(5, 3, 10, 0.40) 55%, rgba(5, 3, 10, 0.10) 100%);
+}
+
+a { color: var(--horizon-gold); text-decoration: none; text-underline-offset: 3px; }
+a:hover, a:focus { text-decoration: underline; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--horizon-gold); outline-offset: 3px; border-radius: 4px; }
+strong { font-weight: 700; color: #fff; }
+
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 22px; }
+
+/* Header */
+header.site {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--hairline);
+  background: linear-gradient(180deg, rgba(7, 6, 15, 0.82), rgba(7, 6, 15, 0.66));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; padding-top: 16px; padding-bottom: 16px; flex-wrap: wrap; }
+.brand {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.brand:hover { text-decoration: none; color: var(--horizon-gold); }
+.brand span { color: var(--gold); }
+nav { display: flex; align-items: center; }
+nav a {
+  margin-left: 18px;
+  color: var(--muted);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+nav a:hover { color: var(--horizon-gold); text-decoration: none; }
+
+main { padding: 48px 0 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 28px 0 8px; }
+/* Open showcase band between the hero buttons and "About the game", where Vanguard hovers. */
+.ship-stage { height: clamp(170px, 24vh, 240px); margin: 10px 0 0; pointer-events: none; }
+.singularity {
+  width: 120px; height: 120px; margin: 0 auto 26px; border-radius: 50%;
+  background: radial-gradient(circle, #000 40%, #120a04 48%, var(--horizon-amber) 55%, var(--horizon-gold) 58%, rgba(255, 176, 58, 0.28) 66%, transparent 74%);
+  box-shadow: 0 0 70px rgba(255, 150, 50, 0.40), 0 0 22px rgba(255, 227, 163, 0.35);
+}
+.eyebrow {
+  margin: 0 0 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--horizon-gold);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+h1, h2, h3, summary, .btn {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(30px, 6.4vw, 54px);
+  line-height: 1.08;
+  margin: 0 0 16px;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #fffaf0 10%, #f0c56a 48%, #ff7a3c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+}
+h2 {
+  font-size: clamp(19px, 3vw, 24px);
+  letter-spacing: 0.10em;
+  margin: 48px 0 14px;
+  color: var(--horizon-gold);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+h3 { font-size: 16px; letter-spacing: 0.08em; margin: 22px 0 6px; color: var(--horizon-gold); }
+.tagline {
+  color: #dbe2f2;
+  font-size: 20px;
+  line-height: 1.4;
+  max-width: 620px;
+  margin: 0 auto 28px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+main > p { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75); }
+
+/* Buttons — match in-game Launch / ghost buttons */
+.buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block;
+  min-height: 48px;
+  padding: 13px 24px;
+  border-radius: 14px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  border: 1px solid transparent;
+  transition: filter 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.btn.primary {
+  background: linear-gradient(180deg, #ffe7b5, #e39a3a);
+  color: #1a1008;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(255, 176, 58, 0.22);
+}
+.btn.primary:hover { filter: brightness(1.07); text-decoration: none; }
+.btn.ghost {
+  background: rgba(8, 10, 16, 0.62);
+  color: var(--horizon-gold);
+  border-color: rgba(230, 195, 106, 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.btn.ghost:hover { background: rgba(230, 195, 106, 0.12); text-decoration: none; }
+
+/* Panels — match in-game level cards / ship rows / achievement cards */
+.card, details, .grid .card {
+  background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+  border: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+}
+.card { padding: 22px 24px; margin: 18px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 18px 0; }
+.grid .card { margin: 0; padding: 20px 22px; }
+.grid h3 { margin-top: 0; }
+.grid p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.45; }
+
+ul { padding-left: 22px; }
+li { margin: 6px 0; }
+li::marker { color: var(--gold); }
+.muted { color: var(--muted); }
+.meta { color: var(--muted); font-size: 16px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75); }
+
+details { padding: 14px 20px; margin: 10px 0; transition: border-color 160ms ease; }
+details[open] { border-color: rgba(243, 210, 122, 0.5); }
+summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  padding: 4px 0;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 10px;
+  color: var(--gold);
+  transition: transform 160ms ease;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { color: var(--horizon-gold); }
+details p:last-child, details ul:last-child { margin-bottom: 4px; }
+
+footer.site {
+  border-top: 1px solid var(--hairline);
+  margin-top: 56px;
+  padding: 26px 0 34px;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(5, 3, 10, 0.35), rgba(5, 3, 10, 0.70));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+footer.site a { color: var(--muted); }
+footer.site a:hover { color: var(--horizon-gold); }
+
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  main { padding-top: 28px; }
+  .wrap { padding: 0 16px; }
+  header.site .wrap { justify-content: center; }
+  nav a { margin: 0 9px; }
+  .card { padding: 18px 18px; }
+  details { padding: 12px 16px; }
+  summary { font-size: 13px; letter-spacing: 0.06em; }
+  h1 { letter-spacing: 0.06em; }
+  .buttons .btn { width: 100%; max-width: 320px; text-align: center; }
+}
+
+/* Sound toggle — styled like the in-game ghost buttons / tags */
+.sound-toggle {
+  margin-left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 195, 106, 0.45);
+  background: rgba(8, 10, 16, 0.55);
+  color: var(--muted);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.sound-toggle:hover { color: var(--horizon-gold); border-color: var(--horizon-gold); }
+.sound-toggle:focus-visible { outline: 2px solid var(--horizon-gold); outline-offset: 2px; }
+.sound-toggle.is-on {
+  color: #1a1008;
+  background: linear-gradient(180deg, #ffe7b5, #e39a3a);
+  border-color: transparent;
+  box-shadow: 0 0 18px rgba(255, 176, 58, 0.28);
+}
+.sound-toggle .sound-icon { width: 14px; height: 14px; flex: none; }
+.sound-toggle .wave { opacity: 0; }
+.sound-toggle.is-on .wave { opacity: 1; }
+.sound-toggle .mute-x { opacity: 1; }
+.sound-toggle.is-on .mute-x { opacity: 0; }
+@media (max-width: 520px) {
+  .sound-toggle { margin-left: 9px; padding: 5px 10px; font-size: 10px; }
+}
+@media (max-width: 520px) {
+  .ship-stage { height: 150px; }
+}
+
+.card.prose h2 { margin-top: 4px; }
+.card.prose p { margin-bottom: 4px; }
+
+/* Privacy policy: long-form copy sits in one frosted panel so it stays readable over the glowing horizon. */
+body[data-page="privacy"] main.wrap {
+  margin-top: 40px;
+  padding: 14px 40px 34px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(10, 12, 20, 0.82), rgba(8, 8, 14, 0.74));
+  border: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+body[data-page="privacy"] main > p { text-shadow: none; }
+@media (max-width: 520px) {
+  body[data-page="privacy"] main.wrap { margin-top: 22px; padding: 8px 18px 24px; }
+}
