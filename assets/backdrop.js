@@ -312,6 +312,10 @@
       ctx.drawImage(jet, nx - jw + dia * 0.06, ny - jh / 2, jw, jh);
       ctx.restore();
     }
+    // Home hero showcase: full opacity with a brightness/contrast lift so the hull pops.
+    if (page === 'home') {
+      ctx.filter = 'brightness(1.22) contrast(1.06) drop-shadow(0 8px 22px rgba(255, 180, 70, 0.25))';
+    }
     ctx.drawImage(vanguard, -shipW / 2, -shipH / 2, shipW, shipH);
     ctx.restore();
   }
