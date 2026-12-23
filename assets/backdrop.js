@@ -312,9 +312,9 @@
       ctx.drawImage(jet, nx - jw + dia * 0.06, ny - jh / 2, jw, jh);
       ctx.restore();
     }
-    // Home hero showcase: full opacity with a brightness/contrast lift so the hull pops.
+    // Home hero showcase: drawn above the readability scrim so Vanguard shines at full game brightness.
     if (page === 'home') {
-      ctx.filter = 'brightness(1.22) contrast(1.06) drop-shadow(0 8px 22px rgba(255, 180, 70, 0.25))';
+      ctx.filter = 'brightness(1.08) contrast(1.04) drop-shadow(0 8px 24px rgba(255, 180, 70, 0.28))';
     }
     ctx.drawImage(vanguard, -shipW / 2, -shipH / 2, shipW, shipH);
     ctx.restore();
@@ -323,6 +323,21 @@
   var start = performance.now();
   var raf = 0;
   var SPEED = 60; // design px per second of camera travel
+
+  function drawScrim() {
+    var rad = ctx.createRadialGradient(W * 0.5, H * 0.38, 0, W * 0.5, H * 0.38, Math.max(W, H) * 0.85);
+    rad.addColorStop(0, 'rgba(5, 3, 10, 0.44)');
+    rad.addColorStop(0.6, 'rgba(5, 3, 10, 0.48)');
+    rad.addColorStop(1, 'rgba(5, 3, 10, 0.28)');
+    ctx.fillStyle = rad;
+    ctx.fillRect(0, 0, W, H);
+    var lin = ctx.createLinearGradient(0, 0, 0, H);
+    lin.addColorStop(0, 'rgba(5, 3, 10, 0.44)');
+    lin.addColorStop(0.55, 'rgba(5, 3, 10, 0.36)');
+    lin.addColorStop(1, 'rgba(5, 3, 10, 0.08)');
+    ctx.fillStyle = lin;
+    ctx.fillRect(0, 0, W, H);
+  }
 
   function frame(now) {
     var time = (now - start) / 1000;
@@ -333,6 +348,7 @@
     drawNebula(cameraX);
     drawDistant(cameraX, time);
     drawRim(time);
+    drawScrim();
     drawVanguard(time);
     if (!(reduceMotion && reduceMotion.matches) && !document.hidden) raf = requestAnimationFrame(frame);
     else raf = 0;
