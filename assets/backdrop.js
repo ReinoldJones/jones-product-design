@@ -28,7 +28,7 @@
   }
   var nebula = load('backdrop-nebula.webp');
   var rim = load('backdrop-rim.webp');
-  var vanguard = load('ship-vanguard.webp');
+  var vanguard = load(page === 'home' ? 'ship-vanguard-hero.webp' : 'ship-vanguard.webp');
   var jet = load('vfx-jet-ironclad.webp');
   var fallback = load('backdrop-horizon.webp');
 
@@ -314,7 +314,7 @@
     }
     // Home hero showcase: drawn above the readability scrim so Vanguard shines at full game brightness.
     if (page === 'home') {
-      ctx.filter = 'brightness(1.08) contrast(1.04) drop-shadow(0 8px 24px rgba(255, 180, 70, 0.28))';
+      ctx.shadowColor = 'rgba(255, 190, 90, 0.35)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
     }
     ctx.drawImage(vanguard, -shipW / 2, -shipH / 2, shipW, shipH);
     ctx.restore();
